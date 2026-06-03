@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мозаика Развития	| Наталия Иванова - Детский нейропсихолог</title>
+    <meta name="description" content="Наталия Иванова - детский нейропсихолог. Запуск речи, коррекция трудностей обучения, подготовка к школе. Индивидуальный подход к каждому ребёнку. Москва.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6a1b9a, #ce93d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a2e;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #6a1b9a;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6a1b9a, #9c4dcc);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(106, 27, 154, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #6a1b9a;
+            color: #6a1b9a;
+            padding: 10px 26px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #6a1b9a;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f0f8 0%, #ede7f6 100%);
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+
+        .hero-text .highlight {
+            color: #6a1b9a;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Marquee */
+        .marquee {
+            background: linear-gradient(135deg, #6a1b9a, #9c4dcc);
+            color: white;
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-content span {
+            margin: 0 40px;
+            font-weight: 500;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-dark {
+            background: #f8f7fc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            font-size: 18px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #6a1b9a;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            width: 48px;
+            height: 48px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 24px;
+        }
+
+        .social-links a:hover {
+            background: #6a1b9a;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Services Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: #6a1b9a;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* Pricing Section */
+        .pricing-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            color: #6a1b9a;
+            margin: 20px 0;
+        }
+
+        .price small {
+            font-size: 18px;
+            font-weight: normal;
+            color: #666;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .pricing-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6a1b9a, #9c4dcc);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* Reviews Slider */
+        .reviews-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .reviews-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 30px;
+        }
+
+        .review-card {
+            min-width: calc(50% - 15px);
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a1b9a, #ce93d8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .review-stars {
+            color: #ffc107;
+            margin-top: 5px;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background: #6a1b9a;
+            color: white;
+            border-color: #6a1b9a;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #1a1a2e, #2a1a3e);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6a1b9a;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero-content,
+            .about-grid,
+            .contact-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .review-card {
+                min-width: calc(100% - 15px);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ce93d8, #6a1b9a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">Мозаика Развития</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#steps">Порядок работы</a></li>
+                    <li><a href="#pricing">Стоимость</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+                <a href="#contact" class="btn-primary" style="display: none; background: transparent; border: 2px solid #6a1b9a; color: #6a1b9a; padding: 10px 20px;">Записаться</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Наталия <span class="highlight">Иванова</span><br>Детский нейропсихолог</h1>
+                        <p>Помогаю детям раскрыть свой потенциал, преодолеть трудности в обучении и развитии. Индивидуальный подход, бережные методики и гарантированный результат.</p>
+                        <div class="hero-buttons">
+                            <a href="#contact" class="btn-primary">Записаться на приём</a>
+                            <a href="#services" class="btn-secondary">Узнать подробнее</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=500&fit=crop" alt="Наталия Иванова, детский нейропсихолог">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="marquee">
+            <div class="marquee-content">
+                <span>✨ Наталия Иванова | Детский нейропсихолог</span>
+                <span>✨ Запуск речи</span>
+                <span>✨ Коррекция трудностей обучения</span>
+                <span>✨ Подготовка к школе</span>
+                <span>✨ Работа с гиперактивностью</span>
+                <span>✨ Индивидуальный подход к каждому ребёнку</span>
+                <span>✨ Наталия Иванова | Детский нейропсихолог</span>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&h=600&fit=crop" alt="Наталия Иванова, нейропсихолог">
+                    </div>
+                    <div class="about-text">
+                        <h3>Наталия Иванова</h3>
+                        <p>Практикующий детский нейропсихолог с подтверждённой квалификацией и опытом работы более 9 лет. Специализируюсь на диагностике и коррекции высших психических функций у детей от 2 до 14 лет.</p>
+                        <p>Моя миссия — помочь каждому ребёнку поверить в свои силы и раскрыть природный потенциал. Я использую современные нейропсихологические методики, адаптированные под индивидуальные особенности каждого маленького пациента.</p>
+                        <p>Верю, что любовь к своему делу и профессионализм творят чудеса. Для вашего удобства все визиты осуществляются по предварительной записи.</p>
+                        <div class="social-links">
+                            <a href="#" target="_blank"><i class="fab fa-vk"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section section-dark" id="services">
+            <div class="container">
+                <h2 class="section-title">Моя специализация</h2>
+                <p class="section-subtitle">Основные направления, с которыми я работаю</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-comment-dots"></i></div>
+                        <h3>Запуск речи</h3>
+                        <p>Комплексная программа для неговорящих детей. Использую эффективные методики запуска и активации речевых центров.</p>
+                        <div class="service-buttons">
+                            <a href="#contact" class="btn-secondary" style="padding: 8px 20px; font-size: 14px;">Подробнее</a>
+                            <a href="#contact" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Записаться</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Трудности в обучении</h3>
+                        <p>Коррекция дислексии, дисграфии, дискалькулии. Помогаю сделать обучение лёгким и увлекательным.</p>
+                        <div class="service-buttons">
+                            <a href="#contact" class="btn-secondary" style="padding: 8px 20px; font-size: 14px;">Подробнее</a>
+                            <a href="#contact" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Записаться</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-child"></i></div>
+                        <h3>Гиперактивность</h3>
+                        <p>Коррекция СДВГ (синдрома дефицита внимания и гиперактивности). Развиваем усидчивость и концентрацию.</p>
+                        <div class="service-buttons">
+                            <a href="#contact" class="btn-secondary" style="padding: 8px 20px; font-size: 14px;">Подробнее</a>
+                            <a href="#contact" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Записаться</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Невнимательность</h3>
+                        <p>Развитие концентрации внимания, памяти и мышления. Помогаем ребёнку стать более собранным.</p>
+                        <div class="service-buttons">
+                            <a href="#contact" class="btn-secondary" style="padding: 8px 20px; font-size: 14px;">Подробнее</a>
+                            <a href="#contact" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Записаться</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-hand-peace"></i></div>
+                        <h3>Нарушения моторики</h3>
+                        <p>Развитие мелкой и крупной моторики, улучшение графомоторных навыков и координации движений.</p>
+                        <div class="service-buttons">
+                            <a href="#contact" class="btn-secondary" style="padding: 8px 20px; font-size: 14px;">Подробнее</a>
+                            <a href="#contact" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Записаться</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>Подготовка к школе</h3>
+                        <p>Комплексная подготовка к школьному обучению. Развитие навыков, необходимых для успешной учёбы.</p>
+                        <div class="service-buttons">
+                            <a href="#contact" class="btn-secondary" style="padding: 8px 20px; font-size: 14px;">Подробнее</a>
+                            <a href="#contact" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Записаться</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Steps Section -->
+        <section class="section" id="steps">
+            <div class="container">
+                <h2 class="section-title">Порядок работы</h2>
+                <p class="section-subtitle">Как я работаю с моими маленькими клиентами</p>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Диагностика</h3>
+                        <p>Провожу комплексное нейропсихологическое обследование, выявляю сильные стороны и зоны роста, составляю индивидуальный маршрут коррекции.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Коррекция</h3>
+                        <p>Системные занятия с регулярным закреплением дома. Даю понятные рекомендации для родителей, поддерживаю на каждом этапе.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Результат</h3>
+                        <p>Радуемся успехам вместе! После закрепления устойчивых навыков провожу итоговую диагностику и даю рекомендации на будущее.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="section section-dark" id="pricing">
+            <div class="container">
+                <div class="pricing-card">
+                    <h3>Стоимость услуг</h3>
+                    <div class="price">2 800 ₽ <small>/ диагностика</small></div>
+                    <p>При оплате месячного абонемента (19 900 ₽) в день диагностики — диагностика <strong>бесплатно</strong></p>
+                    <ul>
+                        <li>✅ Месячный абонемент: 8 занятий по 50 минут</li>
+                        <li>✅ Индивидуальная программа развития</li>
+                        <li>✅ Домашние задания и консультации родителей</li>
+                        <li>✅ Регулярный мониторинг прогресса</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Записаться на консультацию</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section (полностью переработанные отзывы для Наталии Ивановой) -->
+        <section class="section" id="reviews">
+            <div class="container">
+                <h2 class="section-title">Отзывы родителей</h2>
+                <p class="section-subtitle">Что говорят о нашей работе семьи моих маленьких пациентов</p>
+                <div class="reviews-slider">
+                    <div class="reviews-track" id="reviewsTrack">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">А</div>
+                                <div>
+                                    <h4>Анна С.</h4>
+                                    <div class="review-stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">Наталия — настоящий профессионал и чуткий человек! Наш сын (5 лет) почти не говорил, ходили к логопедам без особого результата. После 2 месяцев занятий с Наталией у сына появилась фразовая речь, он стал более спокойным и внимательным. Огромная благодарность за индивидуальный подход и веру в нашего ребёнка!</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">М</div>
+                                <div>
+                                    <h4>Михаил К.</h4>
+                                    <div class="review-stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">Дочь учится во 2 классе, но чтение и письмо давались с трудом. Наталия провела диагностику и выявила причины. Занимаемся 3 месяца — результаты потрясающие! Дочь стала увереннее, оценки улучшились, появился интерес к учёбе. Спасибо за профессионализм и любовь к своему делу!</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">Е</div>
+                                <div>
+                                    <h4>Елена В.</h4>
+                                    <div class="review-stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">Сын с СДВГ, учителя постоянно жаловались. Наталия помогла не только скорректировать поведение, но и научила нас, родителей, правильно взаимодействовать с ребёнком. Занятия проходят в игровой форме, сын бежит на них с радостью. Усидчивость и концентрация заметно улучшились! Рекомендую от всей души.</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">О</div>
+                                <div>
+                                    <h4>Ольга Д.</h4>
+                                    <div class="review-stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">Занимались подготовкой к школе с Наталией Ивановой. Дочь пошла в 1 класс уверенной, читающей, с хорошо развитым вниманием и памятью. Учитель хвалит, адаптация прошла легко. Наталия дала ценные рекомендации для родителей. Спасибо огромное за ваш труд и душу, вложенную в детей!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prevReview"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn" id="nextReview"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Свяжитесь со мной</h3>
+                        <p>Оставьте заявку — и я помогу вашему ребёнку раскрыть свой потенциал!</p>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>+7 991 980-00-55</div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>natalia.ivanova@neuroharmony.ru</div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>г. Москва, ул. Автозаводская, д. 23 корп. 8<br>МЦ "Мозайка Развития", 4-й этаж, каб. 417</div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-subway"></i>
+                            <div>м. ЗИЛ (МЦК) — 13 минут пешком, м. Автозаводская — 15 минут</div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Записаться на приём</h3>
+                        <form id="callbackForm">
+                            <div class="form-group">
+                                <input type="text" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" placeholder="Телефон" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Email">
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Опишите ситуацию и ваш запрос (возраст ребёнка, основные трудности)"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%;">Отправить заявку</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Мозайка Развития</div>
+            <p>Наталия Иванова — детский нейропсихолог</p>
+            <p style="margin-top: 20px; opacity: 0.7;">© 2024 Мозайка Развития. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Reviews slider
+        const track = document.getElementById('reviewsTrack');
+        const prevBtn = document.getElementById('prevReview');
+        const nextBtn = document.getElementById('nextReview');
+        let currentIndex = 0;
+        const cards = document.querySelectorAll('.review-card');
+        const cardsPerView = window.innerWidth > 768 ? 2 : 1;
+        const maxIndex = Math.ceil(cards.length / cardsPerView) - 1;
+
+        function updateSlider() {
+            const cardWidth = cards[0]?.offsetWidth + 30 || 0;
+            track.style.transform = `translateX(-${currentIndex * cardWidth * cardsPerView}px)`;
+        }
+
+        if (prevBtn && nextBtn && cards.length) {
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < maxIndex) {
+                    currentIndex++;
+                    updateSlider();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateSlider();
+                }
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (cards.length) updateSlider();
+        });
+
+        // Form submission
+        const form = document.getElementById('callbackForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Спасибо за заявку, ' + form.querySelector('input[placeholder="Ваше имя"]').value + '! Наталия Иванова свяжется с вами в ближайшее время.');
+                form.reset();
+            });
+        }
+
+        // Animate elements on scroll
+        const animateElements = document.querySelectorAll('.service-card, .step-card, .about-grid, .contact-grid');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        animateElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
